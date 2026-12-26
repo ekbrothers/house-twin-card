@@ -1,0 +1,15 @@
+# The private source repo pushes the built card with a version tag. This turns the tag into a release.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: gh release create "$GITHUB_REF_NAME" house-twin-card.js --title "$GITHUB_REF_NAME" --notes "New version of the House Twin card."
+        env:
+          GH_TOKEN: ${{ github.token }}
